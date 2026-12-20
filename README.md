@@ -16,4 +16,4 @@ Open in browser: http://127.0.0.1:5000
 - Notes stay after server restart (SQLite)
 - Empty notes rejected on 
 ## Screenshot
-![Screenshot](Screenshot 2026-12-20 185654.png)
+![Screenshot](Screenshot%202026-12-20%20185654.png)
