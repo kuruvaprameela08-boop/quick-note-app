@@ -14,4 +14,6 @@ Open in browser: http://127.0.0.1:5000
 - POST /notes saves a note
 - GET /notes returns all notes as JSON
 - Notes stay after server restart (SQLite)
-- Empty notes rejected on server
+- Empty notes rejected on 
+## Screenshot
+![Screenshot](Screenshot 2026-12-20 185654.png)
