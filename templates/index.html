@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quick Note App</title>
+<style>
+body{font-family:Arial; max-width:600px; margin:30px auto; padding:20px}
+input{width:75%; padding:10px}
+button{padding:10px 15px; background:#FFC107; border:none; cursor:pointer}
+.note{background:#f2f2f2; padding:10px; margin:10px 0; border-radius:8px}
+</style>
+</head>
+<body>
+<h2>📝 Quick Note App</h2>
+<input id="noteInput" placeholder="Type your note here...">
+<button onclick="saveNote()">Save</button>
+<div id="notesList"></div>
+<script>
+async function loadNotes(){
+  let res = await fetch('/notes');
+  let notes = await res.json();
+  let html = '';
+  notes.forEach(n => {
+    html += `<div class="note">${n.text} <br><small>${n.created_at}</small></div>`;
+  });
+  document.getElementById('notesList').innerHTML = html;
+}
+async function saveNote(){
+  let text = document.getElementById('noteInput').value;
+  let res = await fetch('/notes', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({text: text})
+  });
+  if(res.ok){
+    document.getElementById('noteInput').value='';
+    loadNotes();
+  } else {
+    alert('Note cannot be empty!');
+  }
+}
+loadNotes();
+</script>
+</body>
+</html>
